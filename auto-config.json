@@ -1,0 +1,1055 @@
+{
+  "remarks": "⚡ Авто",
+  "log": {
+    "loglevel": "warning"
+  },
+  "dns": {
+    "queryStrategy": "UseIPv4",
+    "servers": [
+      "1.1.1.1",
+      "8.8.8.8"
+    ]
+  },
+  "inbounds": [
+    {
+      "tag": "socks",
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": [
+          "http",
+          "tls"
+        ],
+        "routeOnly": true
+      }
+    },
+    {
+      "tag": "http",
+      "listen": "127.0.0.1",
+      "port": 10809,
+      "protocol": "http",
+      "sniffing": {
+        "enabled": true,
+        "destOverride": [
+          "http",
+          "tls"
+        ],
+        "routeOnly": true
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "srv-01",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "94.231.228.18",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-02-frag",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.58.239.213",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "dialerProxy": "dialer"
+        }
+      }
+    },
+    {
+      "tag": "srv-03",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "94.231.228.103",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-04-frag",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.58.239.11",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "dialerProxy": "dialer"
+        }
+      }
+    },
+    {
+      "tag": "srv-05",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.58.239.95",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-06-frag",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.37.197.113",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "dialerProxy": "dialer"
+        }
+      }
+    },
+    {
+      "tag": "srv-07",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.37.197.243",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-08-frag",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.58.239.252",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "dialerProxy": "dialer"
+        }
+      }
+    },
+    {
+      "tag": "srv-09",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "94.231.228.174",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-10-frag",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.58.239.230",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "dialerProxy": "dialer"
+        }
+      }
+    },
+    {
+      "tag": "srv-11",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.37.197.200",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-12-frag",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.58.239.172",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "dialerProxy": "dialer"
+        }
+      }
+    },
+    {
+      "tag": "srv-13",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.37.197.62",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-14-frag",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.37.197.63",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "dialerProxy": "dialer"
+        }
+      }
+    },
+    {
+      "tag": "srv-15",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.58.239.132",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-16-frag",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.37.197.144",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "dialerProxy": "dialer"
+        }
+      }
+    },
+    {
+      "tag": "srv-17",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "94.231.228.167",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-18-frag",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.37.197.59",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "dialerProxy": "dialer"
+        }
+      }
+    },
+    {
+      "tag": "srv-19",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.58.239.217",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-20-frag",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.58.239.73",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "dialerProxy": "dialer"
+        }
+      }
+    },
+    {
+      "tag": "srv-21",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "94.231.228.120",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-22-frag",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.37.197.98",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "dialerProxy": "dialer"
+        }
+      }
+    },
+    {
+      "tag": "srv-23",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "94.231.228.19",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-24-frag",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.58.239.253",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "dialerProxy": "dialer"
+        }
+      }
+    },
+    {
+      "tag": "srv-25",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "94.231.228.193",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "dialer",
+      "protocol": "freedom",
+      "settings": {
+        "fragment": {
+          "packets": "tlshello",
+          "length": "3",
+          "interval": "1"
+        }
+      },
+      "streamSettings": {
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "direct",
+      "protocol": "freedom",
+      "settings": {
+        "domainStrategy": "UseIPv4"
+      }
+    },
+    {
+      "tag": "block",
+      "protocol": "blackhole"
+    }
+  ],
+  "burstObservatory": {
+    "subjectSelector": [
+      "srv-"
+    ],
+    "pingConfig": {
+      "destination": "https://www.gstatic.com/generate_204",
+      "httpMethod": "GET",
+      "interval": "3m",
+      "sampling": 2,
+      "timeout": "8s"
+    }
+  },
+  "routing": {
+    "domainStrategy": "AsIs",
+    "balancers": [
+      {
+        "tag": "auto",
+        "selector": [
+          "srv-"
+        ],
+        "fallbackTag": "srv-01",
+        "strategy": {
+          "type": "leastLoad",
+          "settings": {
+            "expected": 4,
+            "maxRTT": "3s",
+            "tolerance": 0.5
+          }
+        }
+      }
+    ],
+    "rules": [
+      {
+        "type": "field",
+        "outboundTag": "direct",
+        "ip": [
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "127.0.0.0/8",
+          "169.254.0.0/16",
+          "::1/128",
+          "fc00::/7",
+          "fe80::/10"
+        ]
+      },
+      {
+        "type": "field",
+        "outboundTag": "direct",
+        "domain": [
+          "domain:tm"
+        ]
+      },
+      {
+        "type": "field",
+        "outboundTag": "block",
+        "network": "udp",
+        "port": "443"
+      },
+      {
+        "type": "field",
+        "balancerTag": "auto",
+        "network": "tcp,udp"
+      }
+    ]
+  }
+}
