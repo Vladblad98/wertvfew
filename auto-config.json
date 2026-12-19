@@ -46,16 +46,16 @@
   ],
   "outbounds": [
     {
-      "tag": "srv-01-frag",
+      "tag": "srv-01-add1",
       "protocol": "vless",
       "settings": {
         "vnext": [
           {
-            "address": "94.231.228.40",
+            "address": "62.76.235.157",
             "port": 443,
             "users": [
               {
-                "id": "378ba068-1e17-46d2-96fa-c60f79c830d8",
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
                 "encryption": "none"
               }
             ]
@@ -67,12 +67,17 @@
         "security": "tls",
         "wsSettings": {
           "path": "/web",
-          "host": "hez.jonwik.ru",
+          "host": "sea.jonwik.ru",
           "heartbeatPeriod": 30
         },
         "tlsSettings": {
-          "serverName": "hez.jonwik.ru",
+          "serverName": "sea.jonwik.ru",
           "fingerprint": "chrome"
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "tcpNoDelay": true
         },
         "finalmask": {
           "tcp": [
@@ -80,15 +85,11 @@
               "type": "fragment",
               "settings": {
                 "packets": "1-1",
-                "length": "50-100",
+                "length": "100-200",
                 "delay": "1-1"
               }
             }
           ]
-        },
-        "sockopt": {
-          "tcpKeepAliveIdle": 15,
-          "tcpKeepAliveInterval": 15
         }
       }
     },
@@ -98,8 +99,8 @@
       "settings": {
         "vnext": [
           {
-            "address": "94.231.228.82",
-            "port": 443,
+            "address": "85.137.60.74",
+            "port": 2083,
             "users": [
               {
                 "id": "f4694e2a-e48c-4632-a82d-dbdbad76ef7f",
@@ -145,8 +146,8 @@
       "settings": {
         "vnext": [
           {
-            "address": "62.76.235.58",
-            "port": 443,
+            "address": "195.114.14.158",
+            "port": 8443,
             "users": [
               {
                 "id": "378ba068-1e17-46d2-96fa-c60f79c830d8",
@@ -192,7 +193,54 @@
       "settings": {
         "vnext": [
           {
-            "address": "87.121.115.226",
+            "address": "62.76.235.215",
+            "port": 443,
+            "users": [
+              {
+                "id": "428d19db-88e9-45f2-9684-80ca7bbbfdec",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "rex.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "rex.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-05-add2",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "94.231.228.91",
             "port": 443,
             "users": [
               {
@@ -215,52 +263,9 @@
           "serverName": "sea.jonwik.ru",
           "fingerprint": "chrome"
         },
-        "finalmask": {
-          "tcp": [
-            {
-              "type": "fragment",
-              "settings": {
-                "packets": "1-1",
-                "length": "100-200",
-                "delay": "1-1"
-              }
-            }
-          ]
-        },
         "sockopt": {
           "tcpKeepAliveIdle": 15,
           "tcpKeepAliveInterval": 15
-        }
-      }
-    },
-    {
-      "tag": "srv-05-frag",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "94.231.228.105",
-            "port": 443,
-            "users": [
-              {
-                "id": "378ba068-1e17-46d2-96fa-c60f79c830d8",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "wsSettings": {
-          "path": "/web",
-          "host": "hez.jonwik.ru",
-          "heartbeatPeriod": 30
-        },
-        "tlsSettings": {
-          "serverName": "hez.jonwik.ru",
-          "fingerprint": "chrome"
         },
         "finalmask": {
           "tcp": [
@@ -268,15 +273,11 @@
               "type": "fragment",
               "settings": {
                 "packets": "1-1",
-                "length": "50-100",
+                "length": "300-500",
                 "delay": "1-1"
               }
             }
           ]
-        },
-        "sockopt": {
-          "tcpKeepAliveIdle": 15,
-          "tcpKeepAliveInterval": 15
         }
       }
     },
@@ -286,7 +287,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "92.61.103.80",
+            "address": "195.216.178.56",
             "port": 443,
             "users": [
               {
@@ -333,7 +334,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "45.198.162.51",
+            "address": "94.231.228.183",
             "port": 443,
             "users": [
               {
@@ -380,7 +381,54 @@
       "settings": {
         "vnext": [
           {
-            "address": "185.30.215.23",
+            "address": "194.152.136.192",
+            "port": 443,
+            "users": [
+              {
+                "id": "428d19db-88e9-45f2-9684-80ca7bbbfdec",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "rex.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "rex.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-09-add3",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "77.221.136.126",
             "port": 443,
             "users": [
               {
@@ -403,52 +451,9 @@
           "serverName": "sea.jonwik.ru",
           "fingerprint": "chrome"
         },
-        "finalmask": {
-          "tcp": [
-            {
-              "type": "fragment",
-              "settings": {
-                "packets": "1-1",
-                "length": "300-500",
-                "delay": "1-1"
-              }
-            }
-          ]
-        },
         "sockopt": {
           "tcpKeepAliveIdle": 15,
           "tcpKeepAliveInterval": 15
-        }
-      }
-    },
-    {
-      "tag": "srv-09-frag",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "194.152.136.115",
-            "port": 443,
-            "users": [
-              {
-                "id": "378ba068-1e17-46d2-96fa-c60f79c830d8",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "wsSettings": {
-          "path": "/web",
-          "host": "hez.jonwik.ru",
-          "heartbeatPeriod": 30
-        },
-        "tlsSettings": {
-          "serverName": "hez.jonwik.ru",
-          "fingerprint": "chrome"
         },
         "finalmask": {
           "tcp": [
@@ -461,10 +466,6 @@
               }
             }
           ]
-        },
-        "sockopt": {
-          "tcpKeepAliveIdle": 15,
-          "tcpKeepAliveInterval": 15
         }
       }
     },
@@ -474,7 +475,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "62.76.235.141",
+            "address": "195.216.178.40",
             "port": 443,
             "users": [
               {
@@ -521,7 +522,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "185.30.215.19",
+            "address": "193.58.239.69",
             "port": 443,
             "users": [
               {
@@ -568,7 +569,54 @@
       "settings": {
         "vnext": [
           {
-            "address": "94.231.228.229",
+            "address": "193.58.239.27",
+            "port": 443,
+            "users": [
+              {
+                "id": "428d19db-88e9-45f2-9684-80ca7bbbfdec",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "rex.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "rex.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-13-add1",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "62.76.235.208",
             "port": 443,
             "users": [
               {
@@ -591,52 +639,10 @@
           "serverName": "sea.jonwik.ru",
           "fingerprint": "chrome"
         },
-        "finalmask": {
-          "tcp": [
-            {
-              "type": "fragment",
-              "settings": {
-                "packets": "1-1",
-                "length": "50-100",
-                "delay": "1-1"
-              }
-            }
-          ]
-        },
         "sockopt": {
           "tcpKeepAliveIdle": 15,
-          "tcpKeepAliveInterval": 15
-        }
-      }
-    },
-    {
-      "tag": "srv-13-frag",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "62.76.235.199",
-            "port": 443,
-            "users": [
-              {
-                "id": "378ba068-1e17-46d2-96fa-c60f79c830d8",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "wsSettings": {
-          "path": "/web",
-          "host": "hez.jonwik.ru",
-          "heartbeatPeriod": 30
-        },
-        "tlsSettings": {
-          "serverName": "hez.jonwik.ru",
-          "fingerprint": "chrome"
+          "tcpKeepAliveInterval": 15,
+          "tcpNoDelay": true
         },
         "finalmask": {
           "tcp": [
@@ -644,15 +650,11 @@
               "type": "fragment",
               "settings": {
                 "packets": "1-1",
-                "length": "50-100",
+                "length": "100-200",
                 "delay": "1-1"
               }
             }
           ]
-        },
-        "sockopt": {
-          "tcpKeepAliveIdle": 15,
-          "tcpKeepAliveInterval": 15
         }
       }
     },
@@ -662,7 +664,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "45.196.241.125",
+            "address": "85.114.131.201",
             "port": 443,
             "users": [
               {
@@ -709,7 +711,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "94.231.228.212",
+            "address": "85.121.240.132",
             "port": 443,
             "users": [
               {
@@ -756,11 +758,11 @@
       "settings": {
         "vnext": [
           {
-            "address": "185.30.215.247",
+            "address": "92.61.103.177",
             "port": 443,
             "users": [
               {
-                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "id": "428d19db-88e9-45f2-9684-80ca7bbbfdec",
                 "encryption": "none"
               }
             ]
@@ -772,58 +774,11 @@
         "security": "tls",
         "wsSettings": {
           "path": "/web",
-          "host": "sea.jonwik.ru",
+          "host": "rex.jonwik.ru",
           "heartbeatPeriod": 30
         },
         "tlsSettings": {
-          "serverName": "sea.jonwik.ru",
-          "fingerprint": "chrome"
-        },
-        "finalmask": {
-          "tcp": [
-            {
-              "type": "fragment",
-              "settings": {
-                "packets": "1-1",
-                "length": "100-200",
-                "delay": "1-1"
-              }
-            }
-          ]
-        },
-        "sockopt": {
-          "tcpKeepAliveIdle": 15,
-          "tcpKeepAliveInterval": 15
-        }
-      }
-    },
-    {
-      "tag": "srv-17-frag",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "45.198.162.112",
-            "port": 443,
-            "users": [
-              {
-                "id": "378ba068-1e17-46d2-96fa-c60f79c830d8",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "wsSettings": {
-          "path": "/web",
-          "host": "hez.jonwik.ru",
-          "heartbeatPeriod": 30
-        },
-        "tlsSettings": {
-          "serverName": "hez.jonwik.ru",
+          "serverName": "rex.jonwik.ru",
           "fingerprint": "chrome"
         },
         "finalmask": {
@@ -845,12 +800,59 @@
       }
     },
     {
+      "tag": "srv-17-add2",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "195.123.219.201",
+            "port": 8443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "300-500",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "tag": "srv-18-frag",
       "protocol": "vless",
       "settings": {
         "vnext": [
           {
-            "address": "94.231.228.173",
+            "address": "45.198.74.67",
             "port": 443,
             "users": [
               {
@@ -897,7 +899,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "94.231.228.141",
+            "address": "195.216.178.47",
             "port": 443,
             "users": [
               {
@@ -944,7 +946,54 @@
       "settings": {
         "vnext": [
           {
-            "address": "45.198.162.251",
+            "address": "87.121.115.104",
+            "port": 443,
+            "users": [
+              {
+                "id": "428d19db-88e9-45f2-9684-80ca7bbbfdec",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "rex.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "rex.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-21-add3",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "45.198.162.58",
             "port": 443,
             "users": [
               {
@@ -967,52 +1016,9 @@
           "serverName": "sea.jonwik.ru",
           "fingerprint": "chrome"
         },
-        "finalmask": {
-          "tcp": [
-            {
-              "type": "fragment",
-              "settings": {
-                "packets": "1-1",
-                "length": "300-500",
-                "delay": "1-1"
-              }
-            }
-          ]
-        },
         "sockopt": {
           "tcpKeepAliveIdle": 15,
           "tcpKeepAliveInterval": 15
-        }
-      }
-    },
-    {
-      "tag": "srv-21-frag",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "94.231.228.230",
-            "port": 443,
-            "users": [
-              {
-                "id": "378ba068-1e17-46d2-96fa-c60f79c830d8",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "wsSettings": {
-          "path": "/web",
-          "host": "hez.jonwik.ru",
-          "heartbeatPeriod": 30
-        },
-        "tlsSettings": {
-          "serverName": "hez.jonwik.ru",
-          "fingerprint": "chrome"
         },
         "finalmask": {
           "tcp": [
@@ -1025,10 +1031,6 @@
               }
             }
           ]
-        },
-        "sockopt": {
-          "tcpKeepAliveIdle": 15,
-          "tcpKeepAliveInterval": 15
         }
       }
     },
@@ -1038,7 +1040,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "45.198.162.13",
+            "address": "85.189.45.239",
             "port": 443,
             "users": [
               {
@@ -1085,7 +1087,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "87.121.115.131",
+            "address": "94.231.228.208",
             "port": 443,
             "users": [
               {
@@ -1132,7 +1134,54 @@
       "settings": {
         "vnext": [
           {
-            "address": "62.76.235.183",
+            "address": "77.90.51.24",
+            "port": 2053,
+            "users": [
+              {
+                "id": "428d19db-88e9-45f2-9684-80ca7bbbfdec",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "rex.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "rex.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-25-add1",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "62.76.235.171",
             "port": 443,
             "users": [
               {
@@ -1155,52 +1204,10 @@
           "serverName": "sea.jonwik.ru",
           "fingerprint": "chrome"
         },
-        "finalmask": {
-          "tcp": [
-            {
-              "type": "fragment",
-              "settings": {
-                "packets": "1-1",
-                "length": "50-100",
-                "delay": "1-1"
-              }
-            }
-          ]
-        },
         "sockopt": {
           "tcpKeepAliveIdle": 15,
-          "tcpKeepAliveInterval": 15
-        }
-      }
-    },
-    {
-      "tag": "srv-25-frag",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "193.58.239.32",
-            "port": 443,
-            "users": [
-              {
-                "id": "378ba068-1e17-46d2-96fa-c60f79c830d8",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "wsSettings": {
-          "path": "/web",
-          "host": "hez.jonwik.ru",
-          "heartbeatPeriod": 30
-        },
-        "tlsSettings": {
-          "serverName": "hez.jonwik.ru",
-          "fingerprint": "chrome"
+          "tcpKeepAliveInterval": 15,
+          "tcpNoDelay": true
         },
         "finalmask": {
           "tcp": [
@@ -1208,15 +1215,11 @@
               "type": "fragment",
               "settings": {
                 "packets": "1-1",
-                "length": "50-100",
+                "length": "100-200",
                 "delay": "1-1"
               }
             }
           ]
-        },
-        "sockopt": {
-          "tcpKeepAliveIdle": 15,
-          "tcpKeepAliveInterval": 15
         }
       }
     },
@@ -1226,7 +1229,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "193.58.239.134",
+            "address": "85.189.89.120",
             "port": 443,
             "users": [
               {
@@ -1273,7 +1276,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "94.231.228.233",
+            "address": "193.37.197.98",
             "port": 443,
             "users": [
               {
@@ -1320,7 +1323,54 @@
       "settings": {
         "vnext": [
           {
-            "address": "185.30.215.145",
+            "address": "195.216.178.68",
+            "port": 443,
+            "users": [
+              {
+                "id": "428d19db-88e9-45f2-9684-80ca7bbbfdec",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "rex.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "rex.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-29-add2",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "45.198.74.183",
             "port": 443,
             "users": [
               {
@@ -1343,52 +1393,9 @@
           "serverName": "sea.jonwik.ru",
           "fingerprint": "chrome"
         },
-        "finalmask": {
-          "tcp": [
-            {
-              "type": "fragment",
-              "settings": {
-                "packets": "1-1",
-                "length": "100-200",
-                "delay": "1-1"
-              }
-            }
-          ]
-        },
         "sockopt": {
           "tcpKeepAliveIdle": 15,
           "tcpKeepAliveInterval": 15
-        }
-      }
-    },
-    {
-      "tag": "srv-29-frag",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "193.58.239.226",
-            "port": 443,
-            "users": [
-              {
-                "id": "378ba068-1e17-46d2-96fa-c60f79c830d8",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "wsSettings": {
-          "path": "/web",
-          "host": "hez.jonwik.ru",
-          "heartbeatPeriod": 30
-        },
-        "tlsSettings": {
-          "serverName": "hez.jonwik.ru",
-          "fingerprint": "chrome"
         },
         "finalmask": {
           "tcp": [
@@ -1396,15 +1403,11 @@
               "type": "fragment",
               "settings": {
                 "packets": "1-1",
-                "length": "50-100",
+                "length": "300-500",
                 "delay": "1-1"
               }
             }
           ]
-        },
-        "sockopt": {
-          "tcpKeepAliveIdle": 15,
-          "tcpKeepAliveInterval": 15
         }
       }
     },
@@ -1414,7 +1417,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "94.231.228.29",
+            "address": "193.58.239.202",
             "port": 443,
             "users": [
               {
@@ -1461,7 +1464,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "45.198.162.14",
+            "address": "45.198.74.243",
             "port": 443,
             "users": [
               {
@@ -1508,7 +1511,54 @@
       "settings": {
         "vnext": [
           {
-            "address": "185.30.215.82",
+            "address": "85.189.40.179",
+            "port": 443,
+            "users": [
+              {
+                "id": "428d19db-88e9-45f2-9684-80ca7bbbfdec",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "rex.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "rex.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-33-add3",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "45.198.74.85",
             "port": 443,
             "users": [
               {
@@ -1531,52 +1581,9 @@
           "serverName": "sea.jonwik.ru",
           "fingerprint": "chrome"
         },
-        "finalmask": {
-          "tcp": [
-            {
-              "type": "fragment",
-              "settings": {
-                "packets": "1-1",
-                "length": "300-500",
-                "delay": "1-1"
-              }
-            }
-          ]
-        },
         "sockopt": {
           "tcpKeepAliveIdle": 15,
           "tcpKeepAliveInterval": 15
-        }
-      }
-    },
-    {
-      "tag": "srv-33-frag",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "62.76.235.204",
-            "port": 443,
-            "users": [
-              {
-                "id": "378ba068-1e17-46d2-96fa-c60f79c830d8",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "wsSettings": {
-          "path": "/web",
-          "host": "hez.jonwik.ru",
-          "heartbeatPeriod": 30
-        },
-        "tlsSettings": {
-          "serverName": "hez.jonwik.ru",
-          "fingerprint": "chrome"
         },
         "finalmask": {
           "tcp": [
@@ -1589,10 +1596,6 @@
               }
             }
           ]
-        },
-        "sockopt": {
-          "tcpKeepAliveIdle": 15,
-          "tcpKeepAliveInterval": 15
         }
       }
     },
@@ -1602,7 +1605,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "94.231.228.207",
+            "address": "193.58.239.129",
             "port": 443,
             "users": [
               {
@@ -1649,7 +1652,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "94.231.228.94",
+            "address": "45.196.241.134",
             "port": 443,
             "users": [
               {
@@ -1696,7 +1699,54 @@
       "settings": {
         "vnext": [
           {
-            "address": "94.231.228.10",
+            "address": "45.198.74.225",
+            "port": 443,
+            "users": [
+              {
+                "id": "428d19db-88e9-45f2-9684-80ca7bbbfdec",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "rex.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "rex.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-37-add1",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "45.196.241.27",
             "port": 443,
             "users": [
               {
@@ -1719,52 +1769,10 @@
           "serverName": "sea.jonwik.ru",
           "fingerprint": "chrome"
         },
-        "finalmask": {
-          "tcp": [
-            {
-              "type": "fragment",
-              "settings": {
-                "packets": "1-1",
-                "length": "50-100",
-                "delay": "1-1"
-              }
-            }
-          ]
-        },
         "sockopt": {
           "tcpKeepAliveIdle": 15,
-          "tcpKeepAliveInterval": 15
-        }
-      }
-    },
-    {
-      "tag": "srv-37-frag",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "87.121.115.104",
-            "port": 443,
-            "users": [
-              {
-                "id": "378ba068-1e17-46d2-96fa-c60f79c830d8",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "wsSettings": {
-          "path": "/web",
-          "host": "hez.jonwik.ru",
-          "heartbeatPeriod": 30
-        },
-        "tlsSettings": {
-          "serverName": "hez.jonwik.ru",
-          "fingerprint": "chrome"
+          "tcpKeepAliveInterval": 15,
+          "tcpNoDelay": true
         },
         "finalmask": {
           "tcp": [
@@ -1772,15 +1780,11 @@
               "type": "fragment",
               "settings": {
                 "packets": "1-1",
-                "length": "50-100",
+                "length": "100-200",
                 "delay": "1-1"
               }
             }
           ]
-        },
-        "sockopt": {
-          "tcpKeepAliveIdle": 15,
-          "tcpKeepAliveInterval": 15
         }
       }
     },
@@ -1790,8 +1794,8 @@
       "settings": {
         "vnext": [
           {
-            "address": "45.196.241.134",
-            "port": 443,
+            "address": "85.113.70.237",
+            "port": 8443,
             "users": [
               {
                 "id": "f4694e2a-e48c-4632-a82d-dbdbad76ef7f",
@@ -1837,7 +1841,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "45.196.241.115",
+            "address": "193.58.239.240",
             "port": 443,
             "users": [
               {
@@ -1884,7 +1888,54 @@
       "settings": {
         "vnext": [
           {
-            "address": "45.198.162.253",
+            "address": "77.90.63.83",
+            "port": 8443,
+            "users": [
+              {
+                "id": "428d19db-88e9-45f2-9684-80ca7bbbfdec",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "rex.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "rex.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-41-add2",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.58.239.110",
             "port": 443,
             "users": [
               {
@@ -1907,52 +1958,9 @@
           "serverName": "sea.jonwik.ru",
           "fingerprint": "chrome"
         },
-        "finalmask": {
-          "tcp": [
-            {
-              "type": "fragment",
-              "settings": {
-                "packets": "1-1",
-                "length": "100-200",
-                "delay": "1-1"
-              }
-            }
-          ]
-        },
         "sockopt": {
           "tcpKeepAliveIdle": 15,
           "tcpKeepAliveInterval": 15
-        }
-      }
-    },
-    {
-      "tag": "srv-41-frag",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "94.231.228.76",
-            "port": 443,
-            "users": [
-              {
-                "id": "378ba068-1e17-46d2-96fa-c60f79c830d8",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "wsSettings": {
-          "path": "/web",
-          "host": "hez.jonwik.ru",
-          "heartbeatPeriod": 30
-        },
-        "tlsSettings": {
-          "serverName": "hez.jonwik.ru",
-          "fingerprint": "chrome"
         },
         "finalmask": {
           "tcp": [
@@ -1960,15 +1968,11 @@
               "type": "fragment",
               "settings": {
                 "packets": "1-1",
-                "length": "50-100",
+                "length": "300-500",
                 "delay": "1-1"
               }
             }
           ]
-        },
-        "sockopt": {
-          "tcpKeepAliveIdle": 15,
-          "tcpKeepAliveInterval": 15
         }
       }
     },
@@ -1978,7 +1982,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "193.58.239.24",
+            "address": "45.198.74.251",
             "port": 443,
             "users": [
               {
@@ -2025,7 +2029,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "62.76.235.153",
+            "address": "62.76.235.156",
             "port": 443,
             "users": [
               {
@@ -2072,7 +2076,54 @@
       "settings": {
         "vnext": [
           {
-            "address": "194.152.136.143",
+            "address": "62.76.235.213",
+            "port": 443,
+            "users": [
+              {
+                "id": "428d19db-88e9-45f2-9684-80ca7bbbfdec",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "rex.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "rex.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-45-add3",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "62.76.235.182",
             "port": 443,
             "users": [
               {
@@ -2095,52 +2146,9 @@
           "serverName": "sea.jonwik.ru",
           "fingerprint": "chrome"
         },
-        "finalmask": {
-          "tcp": [
-            {
-              "type": "fragment",
-              "settings": {
-                "packets": "1-1",
-                "length": "300-500",
-                "delay": "1-1"
-              }
-            }
-          ]
-        },
         "sockopt": {
           "tcpKeepAliveIdle": 15,
           "tcpKeepAliveInterval": 15
-        }
-      }
-    },
-    {
-      "tag": "srv-45-frag",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "94.231.228.202",
-            "port": 443,
-            "users": [
-              {
-                "id": "378ba068-1e17-46d2-96fa-c60f79c830d8",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "wsSettings": {
-          "path": "/web",
-          "host": "hez.jonwik.ru",
-          "heartbeatPeriod": 30
-        },
-        "tlsSettings": {
-          "serverName": "hez.jonwik.ru",
-          "fingerprint": "chrome"
         },
         "finalmask": {
           "tcp": [
@@ -2153,10 +2161,6 @@
               }
             }
           ]
-        },
-        "sockopt": {
-          "tcpKeepAliveIdle": 15,
-          "tcpKeepAliveInterval": 15
         }
       }
     },
@@ -2166,7 +2170,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "45.198.162.8",
+            "address": "45.198.74.194",
             "port": 443,
             "users": [
               {
@@ -2213,8 +2217,8 @@
       "settings": {
         "vnext": [
           {
-            "address": "92.61.103.113",
-            "port": 443,
+            "address": "77.90.63.64",
+            "port": 8443,
             "users": [
               {
                 "id": "378ba068-1e17-46d2-96fa-c60f79c830d8",
@@ -2260,7 +2264,54 @@
       "settings": {
         "vnext": [
           {
-            "address": "62.76.235.110",
+            "address": "87.121.115.127",
+            "port": 443,
+            "users": [
+              {
+                "id": "428d19db-88e9-45f2-9684-80ca7bbbfdec",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "rex.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "rex.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-49-add1",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.37.197.200",
             "port": 443,
             "users": [
               {
@@ -2283,52 +2334,10 @@
           "serverName": "sea.jonwik.ru",
           "fingerprint": "chrome"
         },
-        "finalmask": {
-          "tcp": [
-            {
-              "type": "fragment",
-              "settings": {
-                "packets": "1-1",
-                "length": "50-100",
-                "delay": "1-1"
-              }
-            }
-          ]
-        },
         "sockopt": {
           "tcpKeepAliveIdle": 15,
-          "tcpKeepAliveInterval": 15
-        }
-      }
-    },
-    {
-      "tag": "srv-49-frag",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "87.121.115.196",
-            "port": 443,
-            "users": [
-              {
-                "id": "378ba068-1e17-46d2-96fa-c60f79c830d8",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "wsSettings": {
-          "path": "/web",
-          "host": "hez.jonwik.ru",
-          "heartbeatPeriod": 30
-        },
-        "tlsSettings": {
-          "serverName": "hez.jonwik.ru",
-          "fingerprint": "chrome"
+          "tcpKeepAliveInterval": 15,
+          "tcpNoDelay": true
         },
         "finalmask": {
           "tcp": [
@@ -2336,15 +2345,11 @@
               "type": "fragment",
               "settings": {
                 "packets": "1-1",
-                "length": "50-100",
+                "length": "100-200",
                 "delay": "1-1"
               }
             }
           ]
-        },
-        "sockopt": {
-          "tcpKeepAliveIdle": 15,
-          "tcpKeepAliveInterval": 15
         }
       }
     },
@@ -2354,7 +2359,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "62.76.235.102",
+            "address": "193.58.239.243",
             "port": 443,
             "users": [
               {
@@ -2396,6 +2401,335 @@
       }
     },
     {
+      "tag": "srv-51-frag",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "194.152.136.8",
+            "port": 443,
+            "users": [
+              {
+                "id": "378ba068-1e17-46d2-96fa-c60f79c830d8",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "hez.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "hez.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-52-frag",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.58.239.106",
+            "port": 443,
+            "users": [
+              {
+                "id": "428d19db-88e9-45f2-9684-80ca7bbbfdec",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "rex.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "rex.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-53-add2",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "85.92.149.31",
+            "port": 2096,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "300-500",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-54-frag",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "45.196.241.10",
+            "port": 443,
+            "users": [
+              {
+                "id": "f4694e2a-e48c-4632-a82d-dbdbad76ef7f",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "deda.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "deda.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-55-frag",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "85.121.49.55",
+            "port": 2096,
+            "users": [
+              {
+                "id": "378ba068-1e17-46d2-96fa-c60f79c830d8",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "hez.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "hez.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-56-frag",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "85.92.148.29",
+            "port": 2096,
+            "users": [
+              {
+                "id": "428d19db-88e9-45f2-9684-80ca7bbbfdec",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "rex.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "rex.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        }
+      }
+    },
+    {
+      "tag": "srv-57-add3",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "85.189.55.58",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "wsSettings": {
+          "path": "/web",
+          "host": "sea.jonwik.ru",
+          "heartbeatPeriod": 30
+        },
+        "tlsSettings": {
+          "serverName": "sea.jonwik.ru",
+          "fingerprint": "chrome"
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "tag": "direct",
       "protocol": "freedom",
       "settings": {
@@ -2427,7 +2761,7 @@
         "selector": [
           "srv-"
         ],
-        "fallbackTag": "srv-01-frag",
+        "fallbackTag": "srv-01-add1",
         "strategy": {
           "type": "leastLoad",
           "settings": {
