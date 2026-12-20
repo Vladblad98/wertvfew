@@ -1,0 +1,1267 @@
+{
+  "remarks": "⚡ Авто",
+  "log": {
+    "loglevel": "warning"
+  },
+  "dns": {
+    "queryStrategy": "UseIPv4",
+    "servers": [
+      "1.1.1.1",
+      "8.8.8.8"
+    ]
+  },
+  "inbounds": [
+    {
+      "tag": "socks",
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": [
+          "http",
+          "tls"
+        ],
+        "routeOnly": true
+      }
+    },
+    {
+      "tag": "http",
+      "listen": "127.0.0.1",
+      "port": 10809,
+      "protocol": "http",
+      "sniffing": {
+        "enabled": true,
+        "destOverride": [
+          "http",
+          "tls"
+        ],
+        "routeOnly": true
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "srv-01-add1",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "87.121.115.244",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "tcpNoDelay": true
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "100-200",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-02-add2",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "45.198.74.16",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "300-500",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-03-add3",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "94.231.228.141",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-04-add1",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "94.231.228.76",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "tcpNoDelay": true
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "100-200",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-05-add2",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "195.216.178.56",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "300-500",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-06-add3",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.37.197.74",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-07-add1",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "94.231.228.48",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "tcpNoDelay": true
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "100-200",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-08-add2",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "94.231.228.179",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "300-500",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-09-add3",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "94.231.228.240",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-10-add1",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "45.198.162.174",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "tcpNoDelay": true
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "100-200",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-11-add2",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "85.92.149.95",
+            "port": 2096,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "300-500",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-12-add3",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "194.152.136.56",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-13-add1",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "194.152.136.200",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "tcpNoDelay": true
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "100-200",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-14-add2",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "45.198.162.167",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "300-500",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-15-add3",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "94.231.228.40",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-16-add1",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "45.198.162.33",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "tcpNoDelay": true
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "100-200",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-17-add2",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "45.196.241.228",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "300-500",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-18-add3",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "62.76.235.141",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-19-add1",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "185.30.215.124",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15,
+          "tcpNoDelay": true
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "100-200",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-20-add2",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "92.61.103.222",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "300-500",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "srv-21-add3",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "94.231.228.241",
+            "port": 443,
+            "users": [
+              {
+                "id": "6f02e95b-73f7-4dcc-a841-1cbfb60167b5",
+                "encryption": "mlkem768x25519plus.native.0rtt.q22QcwfctzVnvDxOcRVzZZrENwHIIxLAblzks-CNdH8"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "xhttpSettings": {
+          "path": "/web",
+          "host": "xhtt.jonwik.ru",
+          "mode": "auto",
+          "extra": {
+            "mode": "packet-up",
+            "xPaddingBytes": "100-1000"
+          }
+        },
+        "tlsSettings": {
+          "serverName": "xhtt.jonwik.ru",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "sockopt": {
+          "tcpKeepAliveIdle": 15,
+          "tcpKeepAliveInterval": 15
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "length": "50-100",
+                "delay": "1-1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "direct",
+      "protocol": "freedom",
+      "settings": {
+        "domainStrategy": "UseIPv4"
+      }
+    },
+    {
+      "tag": "block",
+      "protocol": "blackhole"
+    }
+  ],
+  "burstObservatory": {
+    "subjectSelector": [
+      "srv-"
+    ],
+    "pingConfig": {
+      "destination": "https://www.gstatic.com/generate_204",
+      "httpMethod": "GET",
+      "interval": "3m",
+      "sampling": 2,
+      "timeout": "8s"
+    }
+  },
+  "routing": {
+    "domainStrategy": "AsIs",
+    "balancers": [
+      {
+        "tag": "auto",
+        "selector": [
+          "srv-"
+        ],
+        "fallbackTag": "srv-01-add1",
+        "strategy": {
+          "type": "leastLoad",
+          "settings": {
+            "expected": 4,
+            "maxRTT": "3s",
+            "tolerance": 0.5
+          }
+        }
+      }
+    ],
+    "rules": [
+      {
+        "type": "field",
+        "outboundTag": "direct",
+        "ip": [
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "127.0.0.0/8",
+          "169.254.0.0/16",
+          "::1/128",
+          "fc00::/7",
+          "fe80::/10"
+        ]
+      },
+      {
+        "type": "field",
+        "outboundTag": "direct",
+        "domain": [
+          "domain:tm"
+        ]
+      },
+      {
+        "type": "field",
+        "outboundTag": "block",
+        "network": "udp",
+        "port": "443"
+      },
+      {
+        "type": "field",
+        "balancerTag": "auto",
+        "network": "tcp,udp"
+      }
+    ]
+  }
+}
